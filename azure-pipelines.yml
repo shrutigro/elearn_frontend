@@ -1,0 +1,23 @@
+trigger: none
+pool: humaraFE_VM_Pool
+stages:
+  - stage: npminstall
+    displayName: npm install karke dependency install karna
+    jobs:
+      - job: npminstall
+        displayName: npm install and run build
+        steps:
+          - task: Npm@1
+            displayName: npm install
+            inputs:
+              command: 'install'
+          - task: Npm@1
+            displayName: npm run build
+            inputs:
+              command: 'custom'
+              customCommand: 'run build'
+          - task: PublishPipelineArtifact@1
+            inputs:
+              targetPath: '$(Pipeline.Workspace)'
+              publishLocation: 'pipeline'
+          
